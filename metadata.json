@@ -1,0 +1,8 @@
+{
+  "name": "Remix LogiQore",
+  "description": "LogiQore AI sends experienced engineers to work inside your team. They learn how your business really runs, build the AI and automation it needs right there, and stay until it works.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+:root {
+  /* colours */
+  --paper: #EFECE4;
+  --paper-deep: #E5E1D6;
+  --ink: #121211;
+  --ink-2: #1B1B19;
+  --text-2: #33312C;
+  --muted: #5E5B54;
+  --on-dark-muted: #A8A49A;
+  --on-dark-soft: #C9C5BB;
+  /* accent: fills and marks only; never small text on paper */
+  --accent: #FF4F1A;
+  /* accent for large display text on paper (3.8:1) */
+  --accent-strong: #D7410F;
+  /* accent for small text on paper (5:1) */
+  --accent-text: #B5380B;
+  /* accent for text on ink */
+  --accent-soft: #FF8A5C;
+  /* logo only: the sheet's shape in the site's colours (owner's choice).
+     --brand-navy is the Q and its tail, --brand-blue the L and "QORE". */
+  --brand-navy: #121211;
+  --brand-blue: #FF4F1A;
+  --rule: rgba(18, 18, 17, 0.16);
+  --rule-dark: rgba(239, 236, 228, 0.22);
+
+  /* spacing */
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(72px, 9vw, 128px);
+  --stack-lg: clamp(40px, 5vw, 72px);
+  --stack-md: clamp(24px, 3vw, 40px);
+
+  /* type scale: hero, h2, statement, h3, lead, body 17, small 15, label 13 */
+  --fs-hero: clamp(48px, 7.4vw, 96px);
+  --fs-h2: clamp(34px, 4.4vw, 60px);
+  --fs-statement: clamp(24px, 2.7vw, 38px);
+  --fs-h3: clamp(23px, 2vw, 28px);
+  --fs-lead: clamp(17px, 1.4vw, 19px);
+
+  /* fonts */
+  --font-instrument-serif: "Instrument Serif", Georgia, serif;
+  --font-geist: "Geist", "Helvetica Neue", Arial, sans-serif;
+
+  /* motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme {
+  --breakpoint-sm: 30rem;   /* 480px */
+  --breakpoint-md: 48rem;   /* 768px */
+  --breakpoint-lg: 64rem;   /* 1024px */
+  --breakpoint-xl: 80rem;   /* 1280px */
+  --breakpoint-2xl: 96rem;  /* 1536px */
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-rule: var(--rule);
+  --color-rule-dark: var(--rule-dark);
+
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-geist);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 84px;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-geist);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    accent-color: var(--accent-strong);
+    caret-color: var(--accent-strong);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+  }
+
+  /* On ink surfaces the brighter accent keeps the ring visible */
+  .on-ink :focus-visible {
+    outline-color: var(--accent);
+  }
+
+  /* In-page link targets receive programmatic focus; no ring for those */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Container & vertical rhythm */
+.container-atlas {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-pad {
+  padding-block: var(--section-y);
+}
+
+.stack-lg {
+  margin-top: var(--stack-lg);
+}
+
+.stack-md {
+  margin-top: var(--stack-md);
+}
+
+/* Type roles */
+.type-hero {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: var(--fs-hero);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: initial;
+}
+
+.type-h2 {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.type-statement {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.type-h3 {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: 1.18;
+}
+
+.type-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.type-small {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.type-label {
+  font-family: var(--font-geist);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.atlas-btn {
+  transition: background-color 0.3s var(--ease-expo), color 0.3s var(--ease-expo),
+    border-color 0.3s var(--ease-expo);
+}
+
+.atlas-btn-arrow {
+  transition: transform 0.3s var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atlas-btn-primary:hover,
+  .atlas-btn-paper:hover {
+    background-color: var(--accent);
+    color: var(--ink);
+  }
+  .atlas-btn-outline:hover {
+    border-color: var(--ink);
+  }
+  .atlas-btn:hover .atlas-btn-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.atlas-btn-primary:active,
+.atlas-btn-paper:active {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Text link with growing underline */
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 4px;
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.text-link:focus-visible::after,
+.text-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero headline: the page's one entrance */
+@keyframes hero-line-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-line {
+  display: block;
+  animation: hero-line-in 0.9s var(--ease-expo) both;
+}
+
+/* Form fields: underline that thickens in the accent on focus */
+.contact-input {
+  scroll-margin-block: 140px;
+  border-bottom: 1px solid var(--rule-dark);
+  box-shadow: 0 1px 0 0 transparent;
+  transition: border-color 0.2s var(--ease-expo), box-shadow 0.2s var(--ease-expo);
+}
+
+.contact-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.contact-input[aria-invalid="true"] {
+  border-bottom-color: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-line {
+    animation: none;
+  }
+  .text-link::after,
+  .atlas-btn,
+  .atlas-btn-arrow,
+  .contact-input {
+    transition: none;
+  }
+}
