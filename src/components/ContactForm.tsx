@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "@/src/lib/content";
 import { Button } from "@/src/components/ui/Button";
+import { isContactBackendConfigured, submitContact } from "@/src/lib/submitContact";
 
 interface FormErrors {
   name?: string;
@@ -9,7 +10,6 @@ interface FormErrors {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
 
 const PANEL = "rounded-[8px] border border-rule-dark bg-ink-2 px-[22px] py-[28px] md:p-9 xl:p-11";
 const LABEL = "type-label block text-on-dark-muted";
@@ -29,6 +29,8 @@ export function ContactForm() {
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  /** Honeypot: hidden from people, often filled in by spam bots. */
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -60,25 +62,22 @@ export function ContactForm() {
     setSubmitting(true);
 
     try {
-      if (ENDPOINT) {
-        const res = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: name.trim(),
-            company: company.trim(),
-            email: email.trim(),
-            message: message.trim(),
-          }),
+      if (website.trim()) {
+        // Likely a bot: pretend it worked without saving anything.
+      } else if (isContactBackendConfigured) {
+        await submitContact({
+          name: name.trim(),
+          company: company.trim(),
+          email: email.trim(),
+          message: message.trim(),
         });
-        if (!res.ok) throw new Error("send-failed");
       } else if (import.meta.env.DEV) {
-        // Local development only: nothing is sent. A production build without
-        // VITE_FORM_ENDPOINT shows the error state instead of a false success.
-        console.warn("[ContactForm] VITE_FORM_ENDPOINT is not set; simulating a send in dev.");
+        // Local development only: nothing is saved. A production build without
+        // the Supabase settings shows the error state instead of a false success.
+        console.warn("[ContactForm] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY not set; simulating a send in dev.");
         await new Promise((resolve) => window.setTimeout(resolve, 400));
       } else {
-        throw new Error("no-endpoint");
+        throw new Error("no-backend");
       }
       setSubmitted(true);
     } catch {
@@ -112,6 +111,7 @@ export function ContactForm() {
           <input
             ref={nameRef}
             id="contact-name"
+            maxLength={200}
             name="name"
             type="text"
             autoComplete="name"
@@ -139,6 +139,7 @@ export function ContactForm() {
           </label>
           <input
             id="contact-company"
+            maxLength={200}
             name="company"
             type="text"
             autoComplete="organization"
@@ -156,6 +157,7 @@ export function ContactForm() {
           <input
             ref={emailRef}
             id="contact-email"
+            maxLength={320}
             name="email"
             type="email"
             inputMode="email"
@@ -187,12 +189,26 @@ export function ContactForm() {
           </label>
           <textarea
             id="contact-message"
+            maxLength={5000}
             name="message"
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={CONTACT.form.messagePlaceholder}
             className={`${INPUT} resize-y`}
+          />
+        </div>
+
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
 
