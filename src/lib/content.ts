@@ -37,7 +37,7 @@ export const SITE_META = {
   legalName: "LogiQore AI Technologies Private Limited",
   title: "LogiQore AI — Engineers, deployed where the work is",
   description: DESCRIPTION,
-  url: "https://logiqore.com",
+  url: "https://logiqore-five.vercel.app",
   email: "support.logiqore@gmail.com" as string,
   city: "Chennai" as string,
   /** Completes the sentence "…will be in touch within ___", e.g. "one working day". */

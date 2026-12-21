@@ -39,7 +39,7 @@ The engineers sit with the client's staff rather than building from a distance. 
 
 ## Brand Commitments
 
-- Name: LogiQore AI (owner's decision; older notes in this file say "LogiQore"). The logo wordmark stays "LOGIQORE". Registered company name: LogiQore AI Technologies Private Limited (used in the footer legal line). Domain: logiqore.com.
+- Name: LogiQore AI (owner's decision; older notes in this file say "LogiQore"). The logo wordmark stays "LOGIQORE". Registered company name: LogiQore AI Technologies Private Limited (used in the footer legal line). Domain: logiqore.com is intended but not yet owned or connected (it redirects to a sale listing); the site runs at logiqore-five.vercel.app, and every absolute URL (meta tags, `SITE_META.url`, sitemap, robots.txt) uses that address until the domain is connected.
 - Logo: the LQ monogram and LOGIQORE wordmark from the brand identity sheet. The shape follows the sheet; the colours do not. By the owner's decision the logo uses the site's black #121211 and orange #FF4F1A, not the sheet's navy and blue.
 - Headline: "Engineers, deployed where the work is."
 - Voice: plain language, no jargon, direct and honest ("If we can't explain it simply, we haven't understood it yet.").

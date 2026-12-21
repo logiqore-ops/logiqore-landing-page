@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://logiqore.com/sitemap.xml
+Sitemap: https://logiqore-five.vercel.app/sitemap.xml

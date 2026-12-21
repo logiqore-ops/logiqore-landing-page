@@ -1,6 +1,6 @@
 # LogiQore AI landing page
 
-The marketing site for LogiQore AI (logiqore.com): a single page plus a privacy policy at `/privacy/`. Built with React 19, Vite and Tailwind CSS 4.
+The marketing site for LogiQore AI (live at logiqore-five.vercel.app until logiqore.com is connected): a single page plus a privacy policy at `/privacy/`. Built with React 19, Vite and Tailwind CSS 4.
 
 ## Run locally
 
