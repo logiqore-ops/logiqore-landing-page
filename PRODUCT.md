@@ -49,7 +49,7 @@ The engineers sit with the client's staff rather than building from a distance. 
 
 - No clients, case studies, testimonials or metrics exist yet.
 - The fictional client logo strip was removed from the site. No client proof may be invented to replace it.
-- Existing assets: the logo geometry traced from the owner's second brand identity sheet ("Enterprise AI & IT": slanted L beside a rounded-square Q; supplied in chat, not saved in the project; the older sheet at `public/assets/aistudio/` is superseded) (`src/lib/brandMark.ts`, used by `src/components/BrandLogo.tsx`, the 3D hero mark and `public/favicon.svg`).
+- Existing assets: the logo geometry traced from the owner's second brand identity sheet ("Enterprise AI & IT": slanted L beside a rounded-square Q; supplied in chat, not saved in the project; the older AI Studio sheet it superseded has been removed) (`src/lib/brandMark.ts`, used by `src/components/BrandLogo.tsx`, the 3D hero mark and `public/favicon.svg`).
 
 ## Product Principles
 

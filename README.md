@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# LogiQore AI landing page
 
-# Run and deploy your AI Studio app
+The marketing site for LogiQore AI (logiqore.com): a single page plus a privacy policy at `/privacy/`. Built with React 19, Vite and Tailwind CSS 4.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/79225d5c-0d81-46e9-af93-1b9c8dc59f04
+Needs [Bun](https://bun.sh). `npm install` fails because of a peer-dependency clash between esbuild and Vite 8.
 
-## Run Locally
+```bash
+bun install
+cp .env.example .env.local   # then fill in the two Supabase values
+bun run dev                  # http://localhost:3000
+```
 
-**Prerequisites:**  Node.js
+Without the Supabase values, the contact form fakes a successful send in development and shows an error in a production build.
 
+Other scripts: `bun run build` (output in `dist/`), `bun run preview`, `bun run lint` (type-check).
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Where things live
+
+- **Page copy:** `src/lib/content.ts`. All text, including the privacy policy (`PRIVACY`) and contact details (`SITE_META`).
+- **Brand and product decisions:** `PRODUCT.md`.
+- **Pages:** `index.html` (landing page, `src/App.tsx`) and `privacy/index.html` (`src/components/PrivacyPage.tsx`). Both are build entries in `vite.config.ts`.
+
+## Contact form
+
+Submissions are saved to the Supabase table `contact_submissions` (`supabase/migrations/`). The public key can only insert rows; read them in the Supabase Table Editor.
+
+A Database Webhook on new rows calls the Edge Function `supabase/functions/notify-contact`, which emails the enquiry to the support address through Brevo. It needs the `BREVO_API_KEY` secret in Supabase (Edge Functions → Secrets). Brevo keys expire after 90 days without use, so if alerts stop, create a new key and update the secret.
+
+## Deploying
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` on the host, run `bun run build`, and serve `dist/`.
