@@ -3,7 +3,12 @@ import { BrandLogo } from "@/src/components/BrandLogo";
 
 const LINK = "text-link text-on-dark-soft [@media(hover:hover)_and_(pointer:fine)]:hover:text-paper";
 
-export function Footer() {
+interface FooterProps {
+  /** Prefix for in-page links, e.g. "/" so "#why" reaches the home page from another page. */
+  linkBase?: string;
+}
+
+export function Footer({ linkBase = "" }: FooterProps) {
   return (
     <footer className="on-ink border-t border-rule-dark bg-ink text-paper">
       <div className="container-atlas grid grid-cols-1 gap-10 py-14 md:grid-cols-12 md:gap-12 md:py-16">
@@ -17,7 +22,7 @@ export function Footer() {
           <ul className="mt-2">
             {FOOTER.exploreLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className={LINK}>
+                <a href={linkBase + link.href} className={LINK}>
                   {link.label}
                 </a>
               </li>
@@ -48,9 +53,14 @@ export function Footer() {
       <div className="border-t border-rule-dark pb-[env(safe-area-inset-bottom)]">
         <div className="container-atlas type-small flex flex-col items-start justify-between gap-1 py-4 text-on-dark-muted md:flex-row md:items-center">
           <span>{FOOTER.copyright}</span>
-          <a href="#top" className={LINK}>
-            {FOOTER.backToTop}
-          </a>
+          <div className="flex flex-wrap gap-x-6">
+            <a href={FOOTER.privacyLink.href} className={LINK}>
+              {FOOTER.privacyLink.label}
+            </a>
+            <a href="#top" className={LINK}>
+              {FOOTER.backToTop}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

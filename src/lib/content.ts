@@ -221,6 +221,8 @@ export const CONTACT = {
     messageLabel: "Your message (optional)",
     messagePlaceholder: "A sentence or two is plenty.",
     submitLabel: "Start the conversation",
+    privacyNote: "We'll only use your details to reply to you. ",
+    privacyLinkLabel: "Read our privacy policy",
     submittingLabel: "Sending…",
     errors: {
       nameRequired: "Please enter your name.",
@@ -237,6 +239,8 @@ export const CONTACT = {
   },
 } as const;
 
+export const PRIVACY_HREF = "/privacy/";
+
 export const FOOTER = {
   tagline: "Engineers who work where the work happens.",
   exploreHeading: "Explore",
@@ -244,5 +248,120 @@ export const FOOTER = {
   contactHeading: "Contact",
   contactItems: [SITE_META.email, SITE_META.city].filter(Boolean),
   copyright: `© 2026 ${SITE_META.legalName}. All rights reserved.`,
+  privacyLink: { label: "Privacy policy", href: PRIVACY_HREF },
   backToTop: "Back to top",
+} as const;
+
+/**
+ * A section of the privacy policy. Each body item is a paragraph, or a
+ * bullet list when it is an array.
+ */
+export interface PolicySection {
+  id: string;
+  heading: string;
+  body: readonly (string | readonly string[])[];
+}
+
+export const PRIVACY = {
+  title: `Privacy policy | ${SITE_META.name}`,
+  heading: "Privacy policy",
+  lastUpdated: "22 December 2026",
+  intro: `This policy explains what ${SITE_META.name} collects when you use this website, why, who helps us handle it, and how you can ask us to change or delete it. We've kept it short and in plain language.`,
+  backLabel: "Back to the site",
+  sections: [
+    {
+      id: "who-we-are",
+      heading: "Who we are",
+      body: [
+        `This website is run by ${SITE_META.legalName} ("${SITE_META.name}", "we", "us"), a company registered in India. We decide how your information is used, so under India's Digital Personal Data Protection Act, 2023 we are responsible for it.`,
+      ],
+    },
+    {
+      id: "what-we-collect",
+      heading: "What we collect",
+      body: [
+        "We only collect information when you send us a message through the contact form. That is:",
+        [
+          "your name",
+          "your company name, if you give it",
+          "your work email address",
+          "your message, if you write one",
+        ],
+        "When you send the form, we also record the address of the page you sent it from, your browser's technical description (its \"user agent\", which names the browser and device type), and the date and time. This helps us spot spam and fix problems with the form.",
+        "We don't use cookies, analytics, advertising trackers or social media pixels on this website.",
+      ],
+    },
+    {
+      id: "how-we-use-it",
+      heading: "How we use it",
+      body: [
+        "We use what you send us only to read your enquiry, reply to you, and keep a record of our conversation. We don't add you to a mailing list, and we don't sell or rent your information to anyone.",
+        "By sending the form, you agree to us using your details this way. You can withdraw that agreement at any time by writing to us (see \"Your rights\" below).",
+      ],
+    },
+    {
+      id: "who-helps-us",
+      heading: "Who helps us handle it",
+      body: [
+        "We use a small number of trusted service providers. They handle your information only on our behalf and only to provide their service to us:",
+        [
+          "Supabase stores the messages sent through the contact form.",
+          "Brevo sends us an email to tell us a new message has arrived.",
+          "Google (Gmail) hosts the inbox where we read and reply to messages.",
+          "The company that hosts this website sees standard technical details of each visit, such as your IP address, so it can deliver the pages to you.",
+          "Google Fonts provides the typefaces on this site, so your browser connects to Google's servers and shares your IP address with them when the page loads.",
+        ],
+        "Some of these providers may store or process information outside India. We only use providers that protect it to a standard at least as high as this policy.",
+        "We may also share information if the law requires it, for example in response to a valid request from a court or government authority.",
+      ],
+    },
+    {
+      id: "how-long",
+      heading: "How long we keep it",
+      body: [
+        "We keep contact form messages for up to 24 months after our last conversation with you, then delete them. If you become a client, we keep what we need for the length of our work together and any period the law requires after that.",
+      ],
+    },
+    {
+      id: "security",
+      heading: "How we keep it safe",
+      body: [
+        "Information sent through this website is encrypted on its way to us. Only our team can read contact form messages: the website itself can add a new message but cannot read, change or delete stored ones. No system is perfectly secure, but if we ever learn of a breach that affects you, we'll tell you and the relevant authorities as the law requires.",
+      ],
+    },
+    {
+      id: "your-rights",
+      heading: "Your rights",
+      body: [
+        "You can ask us at any time to:",
+        [
+          "tell you what information we hold about you and how we use it",
+          "correct or update it",
+          "delete it",
+          "stop using it (withdraw your consent)",
+          "name someone to act for you if you die or are unable to act yourself",
+        ],
+        `To do any of this, or if you have a complaint, write to ${SITE_META.email}. We'll reply within 30 days. If you're not satisfied with our answer, you can complain to the Data Protection Board of India.`,
+      ],
+    },
+    {
+      id: "children",
+      heading: "Children",
+      body: [
+        "This website is meant for businesses. We don't knowingly collect information from anyone under 18. If you think a child has sent us their details, write to us and we'll delete them.",
+      ],
+    },
+    {
+      id: "changes",
+      heading: "Changes to this policy",
+      body: [
+        "If we change how we handle your information, we'll update this page and the date at the top. If a change is significant, we'll make it clear here before it takes effect.",
+      ],
+    },
+    {
+      id: "contact",
+      heading: "Contact us",
+      body: [`Questions about this policy or your information? Write to ${SITE_META.email}.`],
+    },
+  ] satisfies PolicySection[],
 } as const;

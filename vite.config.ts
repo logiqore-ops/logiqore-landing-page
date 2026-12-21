@@ -28,6 +28,15 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      // Each page is its own HTML entry: the landing page and /privacy/.
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          privacy: path.resolve(__dirname, 'privacy/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

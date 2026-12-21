@@ -34,7 +34,8 @@ The engineers sit with the client's staff rather than building from a distance. 
 - Contact form saves submissions to the Supabase table `contact_submissions` (SQL in `supabase/migrations/`, insert-only for the public key), configured by `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`). Without them, a production build shows an error instead of a false success; only local development simulates a send.
 - Contact email: support.logiqore@gmail.com (set in `SITE_META`, `src/lib/content.ts`). Open: city and response time are still empty there, and the lines that would show them stay off the page until filled.
 - Open: which sectors LogiQore serves. The placeholder industries section was removed from the site; do not list sectors until they are confirmed.
-- Open: LinkedIn, X / Twitter, Privacy and Terms have no real destinations yet, so the footer does not link to them. A privacy page is needed before the form goes live.
+- Privacy policy lives at `/privacy/` (`privacy/index.html`, copy in `PRIVACY` in `src/lib/content.ts`), linked from the footer and under the contact form. It is a plain-language draft written for India's DPDP Act 2023 and has not had legal review. Owner decisions still to confirm: the 24-month retention period, the 30-day reply promise, and naming the hosting provider once chosen.
+- Open: LinkedIn, X / Twitter and Terms have no real destinations yet, so the footer does not link to them.
 
 ## Brand Commitments
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CONTACT } from "@/src/lib/content";
+import { CONTACT, PRIVACY_HREF } from "@/src/lib/content";
 import { Button } from "@/src/components/ui/Button";
 import { isContactBackendConfigured, submitContact } from "@/src/lib/submitContact";
 
@@ -228,6 +228,13 @@ export function ContactForm() {
           >
             {submitting ? CONTACT.form.submittingLabel : CONTACT.form.submitLabel}
           </Button>
+          <p className="type-small mt-4 text-on-dark-muted">
+            {CONTACT.form.privacyNote}
+            <a href={PRIVACY_HREF} className="text-accent-soft underline underline-offset-4">
+              {CONTACT.form.privacyLinkLabel}
+            </a>
+            .
+          </p>
         </div>
       </div>
     </form>
