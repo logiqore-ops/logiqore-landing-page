@@ -39,9 +39,9 @@ export const SITE_META = {
   description: DESCRIPTION,
   url: "https://logiqore.com",
   email: "support.logiqore@gmail.com" as string,
-  city: "" as string,
+  city: "Chennai" as string,
   /** Completes the sentence "…will be in touch within ___", e.g. "one working day". */
-  responseTime: "" as string,
+  responseTime: "one working day" as string,
 } as const;
 
 export const NAV_LINKS = [
@@ -308,7 +308,7 @@ export const PRIVACY = {
           "Supabase stores the messages sent through the contact form.",
           "Brevo sends us an email to tell us a new message has arrived.",
           "Google (Gmail) hosts the inbox where we read and reply to messages.",
-          "The company that hosts this website sees standard technical details of each visit, such as your IP address, so it can deliver the pages to you.",
+          "Vercel hosts this website, so it sees standard technical details of each visit, such as your IP address, to deliver the pages to you.",
           "Google Fonts provides the typefaces on this site, so your browser connects to Google's servers and shares your IP address with them when the page loads.",
         ],
         "Some of these providers may store or process information outside India. We only use providers that protect it to a standard at least as high as this policy.",
