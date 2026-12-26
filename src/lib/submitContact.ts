@@ -1,7 +1,10 @@
 export interface ContactSubmission {
   name: string;
-  company: string;
   email: string;
+  company: string;
+  website: string;
+  interest: string;
+  budget: string;
   message: string;
 }
 
@@ -32,9 +35,12 @@ export async function submitContact(data: ContactSubmission): Promise<void> {
     },
     body: JSON.stringify({
       name: data.name,
-      company: data.company || null,
       email: data.email,
-      message: data.message || null,
+      company: data.company || null,
+      website: data.website || null,
+      interest: data.interest || null,
+      budget: data.budget || null,
+      message: data.message,
       page_url: window.location.href.slice(0, 500),
       user_agent: navigator.userAgent.slice(0, 500),
     }),

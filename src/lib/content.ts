@@ -1,19 +1,26 @@
-export interface ProcessStep {
-  id: "listen" | "build" | "launch" | "handover";
-  number: string;
+export type ServiceId =
+  | "ai-applications"
+  | "llm-rag"
+  | "agents-automation"
+  | "document-intelligence"
+  | "custom-software"
+  | "cloud-infrastructure";
+
+export interface Service {
+  /** Also the anchor on the Solutions page, e.g. /solutions/#document-intelligence. */
+  id: ServiceId;
   name: string;
-  heading: string;
-  body: string;
-  points: readonly [string, string, string];
+  /** What it means, in plain language. */
+  meaning: string;
+  problems: readonly string[];
+  builds: readonly string[];
+  useCases: readonly string[];
+  outcome: string;
+  technologies: string;
+  cta: string;
 }
 
-export interface ComparisonRow {
-  label: string;
-  usual: string;
-  logiqore: string;
-}
-
-export interface PromiseItem {
+export interface TitledText {
   title: string;
   body: string;
 }
@@ -24,227 +31,342 @@ export interface FaqItem {
   answer: string;
 }
 
-const DESCRIPTION =
-  "LogiQore AI sends experienced engineers to work inside your team. They learn how your business really runs, build the AI and automation it needs right there, and stay until it works.";
-
 /**
- * Fill these in before launch. While a value is an empty string, the line that
+ * Contact and company details. While a value is an empty string, the line that
  * would show it is left off the page instead of rendering a placeholder.
+ * Page titles and descriptions live in each page's own HTML file.
  */
 export const SITE_META = {
   name: "LogiQore AI",
   /** Registered company name, shown in the footer's legal line. */
   legalName: "LogiQore AI Technologies Private Limited",
-  title: "LogiQore AI — Engineers, deployed where the work is",
-  description: DESCRIPTION,
   url: "https://logiqore-five.vercel.app",
   email: "support.logiqore@gmail.com" as string,
   city: "Chennai" as string,
+  /** Company page address. The LinkedIn link stays hidden until this is filled in. */
+  linkedin: "" as string,
   /** Completes the sentence "…will be in touch within ___", e.g. "one working day". */
   responseTime: "one working day" as string,
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Why us", href: "#why" },
-  { label: "How it works", href: "#how" },
-  { label: "Questions", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products/" },
+  { label: "Solutions", href: "/solutions/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
 ] as const;
 
-export const NAV_CTA = {
-  label: "Get in touch",
-  href: "#contact",
-} as const;
+export const NAV_CTA = { label: "Let's Talk", href: "/contact/" } as const;
+
+/** Links to the contact form with the area of interest already chosen. */
+export const contactAbout = (interest: string) => `/contact/?interest=${encodeURIComponent(interest)}`;
 
 export const HERO = {
-  headlineLines: [
-    { prefix: "Engineers,", accent: "", suffix: "" },
-    { prefix: "", accent: "deployed", suffix: " where" },
-    { prefix: "the work is.", accent: "", suffix: "" },
-  ],
-  body: DESCRIPTION,
-  primaryCta: NAV_CTA,
-  secondaryCta: { label: "See how it works", href: "#how" },
+  heading: ["Think Deeper.", "Build Smarter."],
+  body: "We engineer intelligent software that solves complex business problems.",
+  primaryCta: { label: "Let's Talk", href: "/contact/" },
+  secondaryCta: { label: "Explore Our Solutions", href: "/solutions/" },
 } as const;
 
-export const WHY = {
-  heading: "Why we work inside your team",
-  statement: [
-    {
-      text: "Most solutions are designed in one place and used in another. Somewhere in between, the point gets lost. ",
-      italic: false,
-    },
-    { text: "We close that gap", italic: true },
-    { text: " by sending our engineers to where the work actually happens.", italic: false },
-  ],
-  diagram: {
-    left: "The meeting room",
-    center: "LogiQore AI",
-    right: "Where work happens",
+export const CUBE_PUZZLE = {
+  hint: "Drag a row to turn it. Bring the gold together.",
+  solved: (turns: number) => `Solved in ${turns} ${turns === 1 ? "turn" : "turns"}.`,
+  shuffle: "Shuffle",
+  solve: "Solve it",
+  instructions:
+    "Cube puzzle: bring the nine gold tiles to one side. Press R, L, U, D, F or B to turn a side, with Shift to turn it back. Arrow keys look around.",
+} as const;
+
+export const WHAT_WE_DO = {
+  heading: "One company, two ways of building",
+  engineering: {
+    title: "AI Engineering & Solutions",
+    body: "We design, engineer and deploy intelligent software tailored to real business challenges.",
+    cta: { label: "Explore Our Solutions", href: "/solutions/" },
+  },
+  products: {
+    title: "AI Products",
+    status: "In development",
+    body: "We are developing our own AI-powered products to make complex work simpler and more intelligent.",
+    cta: { label: "See our approach to products", href: "/products/" },
   },
 } as const;
 
-export const COMPARISON = {
-  heading: "What changes when engineers sit with you",
-  columnHeaders: {
-    aspect: "What matters",
-    usual: "The usual way",
-    logiqore: "The LogiQore AI way",
+export const CAPABILITIES = {
+  heading: "What we build",
+} as const;
+
+export const SERVICES: readonly Service[] = [
+  {
+    id: "ai-applications",
+    name: "AI Application Development",
+    meaning:
+      "Applications where AI does useful work, not demos with a chat box attached. That covers the interface people use, the models behind it and the checks that keep answers dependable.",
+    problems: ["Skilled people spend hours on routine reading and writing", "An AI prototype works in a demo but not in daily use"],
+    builds: ["Assistants for staff and customers", "Tools that draft, classify and summarise", "AI features inside software you already have"],
+    useCases: ["Answering customer questions", "Drafting reports and proposals", "Reviewing long documents"],
+    outcome: "Routine thinking takes minutes, and people keep their time for judgement.",
+    technologies: "Python, TypeScript, React, commercial and open language models",
+    cta: "Discuss an AI application",
   },
-  rows: [
-    { label: "Who builds it", usual: "A team you never meet", logiqore: "Engineers sitting with your staff" },
-    { label: "How needs are understood", usual: "Written down and passed along", logiqore: "Seen first-hand, every day" },
-    { label: "When you see results", usual: "At the very end", logiqore: "Early, then every week after" },
-    { label: "When something's off", usual: "Found too late to fix easily", logiqore: "Spotted and fixed on the spot" },
-    { label: "After it's done", usual: "The know-how walks out the door", logiqore: "Your team runs it with confidence" },
-  ] satisfies ComparisonRow[],
-} as const;
+  {
+    id: "llm-rag",
+    name: "LLM & RAG Engineering",
+    meaning:
+      "Large language models (LLMs) know a lot about the world and nothing about your business. Retrieval-augmented generation (RAG) connects them to your documents and data, so answers come from your material and can be checked.",
+    problems: ["The answer exists, but nobody can find it", "General AI tools give confident answers you can't verify"],
+    builds: ["Question answering over internal documents", "Search that understands meaning, not only keywords", "Tests that measure answer quality"],
+    useCases: ["Policy and compliance questions", "Technical support knowledge", "Research across large archives"],
+    outcome: "People act on answers they can trace back to a source.",
+    technologies: "Vector and keyword search, embeddings, reranking, evaluation suites",
+    cta: "Discuss your knowledge base",
+  },
+  {
+    id: "agents-automation",
+    name: "AI Agents & Workflow Automation",
+    meaning:
+      "Agents can read a request, look things up, use your other systems and prepare the result. We design them with clear limits, so a person stays in charge of the decisions that carry risk.",
+    problems: ["Requests wait in an inbox only one person can untangle", "The same details are typed into several systems"],
+    builds: ["Sorting and routing for incoming requests", "Agents that work across your existing tools", "Approval steps for sensitive actions"],
+    useCases: ["Customer and supplier requests", "Order and case handling", "Preparing work for approval"],
+    outcome: "Work keeps moving, and nothing important happens without approval.",
+    technologies: "Tool-using language models, workflow engines, APIs and webhooks",
+    cta: "Discuss a workflow",
+  },
+  {
+    id: "document-intelligence",
+    name: "Document Intelligence",
+    meaning:
+      "Business documents hold information that someone usually has to retype. We build systems that read them, pull out the details you need and flag anything uncertain for a person to check.",
+    problems: ["Staff retype details from PDFs and scans", "Errors surface weeks later, when they cost more to fix"],
+    builds: ["Readers for scanned and digital documents", "Tables and forms turned into structured data", "Review screens for uncertain details"],
+    useCases: ["Invoices and purchase orders", "Contracts and applications", "Comparing versions of a document"],
+    outcome: "Information arrives checked and ready to use, instead of waiting to be typed.",
+    technologies: "Text recognition, layout analysis, vision-capable language models",
+    cta: "Discuss your documents",
+  },
+  {
+    id: "custom-software",
+    name: "Custom Software Development",
+    meaning:
+      "Not every problem needs AI. We also build the web applications, internal tools and integrations that a business runs on, and we'll tell you when the simpler option is the better one.",
+    problems: ["A critical process lives in one fragile spreadsheet", "Off-the-shelf tools almost fit, and people work around the gap"],
+    builds: ["Web applications and customer portals", "Internal tools and dashboards", "Connections between existing systems"],
+    useCases: ["Operations and stock", "Customer self-service", "Reporting across departments"],
+    outcome: "The process fits your business, and it no longer depends on one person.",
+    technologies: "TypeScript, React, Node.js, Python, PostgreSQL",
+    cta: "Discuss a software project",
+  },
+  {
+    id: "cloud-infrastructure",
+    name: "Cloud & Infrastructure",
+    meaning:
+      "Software only counts once it's running safely for the people who need it. We set up the hosting, releases, monitoring and access controls, and keep an eye on what it all costs.",
+    problems: ["Every release feels risky", "Cloud bills grow and nobody can say why"],
+    builds: ["Cloud setup and deployment", "Automated releases and monitoring", "Cost and security reviews"],
+    useCases: ["Taking a prototype into production", "Moving existing systems to the cloud", "Preparing for growth"],
+    outcome: "Systems stay up, problems are seen early and spending makes sense.",
+    technologies: "AWS, Azure, Google Cloud, Docker, infrastructure as code",
+    cta: "Discuss your infrastructure",
+  },
+];
 
-export const PROMISES = {
-  heading: "Four promises",
-  intro: "What you can hold us to, from the first conversation to the final handover.",
-  items: [
-    { title: "We're in the room.", body: "Our engineers work alongside your team, not from a distant office." },
-    { title: "Progress, every week.", body: "Short, regular check-ins in plain language. No surprises at the end." },
-    { title: "We speak your language.", body: "No jargon. If we can't explain it simply, we haven't understood it yet." },
-    { title: "It's yours to keep.", body: "Everything we build belongs to you, and your team knows how to run it." },
-  ] satisfies PromiseItem[],
-} as const;
-
-export const HOW_IT_WORKS = {
-  heading: "How an engagement runs",
-  intro:
-    "No thick proposals and no guesswork. We start by understanding, and you stay involved at every stage.",
+export const PROCESS = {
+  heading: "How we work",
   steps: [
-    {
-      id: "listen",
-      number: "01",
-      name: "Listen",
-      heading: "First, we sit with your people.",
-      body: "Before anyone builds anything, our engineers spend time where the work happens: at desks, on calls, on the floor. We learn what slows people down, in their own words.",
-      points: [
-        "Follow the real working day",
-        "Talk to the people doing the work",
-        "Agree together on what success looks like",
-      ],
-    },
-    {
-      id: "build",
-      number: "02",
-      name: "Build together",
-      heading: "Then we build it, right beside you.",
-      body: "Instead of disappearing for months, our engineers create the solution in the room, showing progress as it takes shape and changing course the moment something doesn't fit.",
-      points: [
-        "Early versions to try and react to",
-        "A weekly show-and-tell with your team",
-        "Changes made on the spot, not months later",
-      ],
-    },
-    {
-      id: "launch",
-      number: "03",
-      name: "Launch",
-      heading: "Your team uses it for real. We stay close.",
-      body: "We roll it out step by step, watch how it performs in everyday work, and keep improving it until it runs smoothly for everyone.",
-      points: [
-        "A gradual roll-out, so nothing breaks overnight",
-        "Problems fixed as soon as they appear",
-        "Clear, plain updates for leadership",
-      ],
-    },
-    {
-      id: "handover",
-      number: "04",
-      name: "Hand over",
-      heading: "When we leave, nothing leaves with us.",
-      body: "Your people are trained, everything is explained in plain language, and you own all of it. No lock-in and no dependency on us.",
-      points: [
-        "Hands-on training for your team",
-        "Simple guides anyone can follow",
-        "You keep everything we build",
-      ],
-    },
-  ] satisfies ProcessStep[],
-  closing: {
-    text: "Have a problem in mind? Tell us about it.",
-    cta: NAV_CTA,
+    { title: "Discover", body: "Understand the problem and what success looks like." },
+    { title: "Design", body: "Settle the architecture and the plan." },
+    { title: "Engineer", body: "Build in stages you can try early." },
+    { title: "Deploy", body: "Put it into production safely." },
+    { title: "Evolve", body: "Measure it, then improve it." },
+  ] satisfies TitledText[],
+} as const;
+
+export const AUDIENCE = {
+  heading: "Who we work with",
+  items: [
+    { title: "Startups", body: "Turn an idea into a first product customers can use." },
+    { title: "Growing Businesses", body: "Replace processes that no longer keep up." },
+    { title: "Established Enterprises", body: "Bring AI into the systems you already run, with proper controls." },
+  ] satisfies TitledText[],
+} as const;
+
+export const ABOUT_TEASER = {
+  heading: "The hard part is rarely the model. It's understanding the problem.",
+  cta: { label: "About LogiQore", href: "/about/" },
+} as const;
+
+export const CTA_BAND = {
+  heading: "Complex problems deserve deeper thinking.",
+  body: "Let's turn your next idea into an intelligent solution.",
+  cta: { label: "Start a Conversation", href: "/contact/" },
+} as const;
+
+export const SOLUTIONS_PAGE = {
+  heading: "Solutions engineered around the problem",
+  lead: "Six capabilities for startups, growing businesses and established enterprises. Most projects combine two or three of them.",
+  problemsLabel: "Problems it solves",
+  buildsLabel: "What we build",
+  useCasesLabel: "Typical uses",
+  technologiesLabel: "Technologies",
+  /** The gold step is where the reasoning, or the human decision, happens. */
+  flows: {
+    "ai-applications": { steps: ["Request", "Context", "Model", "Checks", "Result"], gold: 2 },
+    "llm-rag": { steps: ["Question", "Search your documents", "Relevant passages", "Written answer", "Source shown"], gold: 3 },
+    "agents-automation": { steps: ["Read the request", "Look things up", "Prepare the result", "A person approves", "Update your systems"], gold: 3 },
   },
+} as const;
+
+/** An invented invoice, read by a script. */
+export const INVOICE_DEMO = {
+  heading: "Try it: reading an invoice",
+  supplier: "Blue Heron Stationers",
+  total: "₹41,200",
+  question: "The due date is smudged. Which is right?",
+  dates: ["12 January", "17 January"],
+  reading: "Reading the invoice…",
+  waiting: "When the software isn't sure, it asks a person.",
+  done: "Done. Nobody had to type it in.",
+  replay: "Play again",
+  note: "A made-up invoice and a scripted demo, to show the idea.",
+} as const;
+
+export const PRODUCTS_PAGE = {
+  status: "In development",
+  heading: "Our own products, built with the same depth",
+  lead: "We are developing our own AI-powered products to make complex work simpler and more intelligent. None has launched yet. This is how we decide what deserves to be built.",
+  beliefsHeading: "What makes an AI product useful",
+  beliefs: [
+    { title: "It removes a job", body: "If people still have to check everything it does, it has only moved the work." },
+    { title: "It knows its limits", body: "A useful product says when it isn't sure, and makes it easy for a person to decide." },
+    { title: "It fits the working day", body: "The best tool is the one people already have open. It should join their routine, not replace it." },
+    { title: "It earns its price", body: "The value should be plain without a slide deck to explain it." },
+  ] satisfies TitledText[],
+  pathHeading: "How a problem becomes a product",
+  path: [
+    { title: "Find a problem that keeps coming back", body: "We look for work that is slow, costly and repeated in many businesses, then talk to the people who do it." },
+    { title: "Test the idea before the technology", body: "We sketch the simplest version and check that it would change someone's day. Many ideas should stop here." },
+    { title: "Engineer it to be relied on", body: "Only then do we build, measuring accuracy, speed and cost against real work." },
+  ] satisfies TitledText[],
+  commitment: "We would rather launch one product people rely on than announce five they forget.",
+  commitmentBody: "When there is something you can use, you'll find it here. Until then, we won't show invented features, users or launch dates.",
+  collaborateHeading: "Know a problem worth a product?",
+  collaborateBody: "If your industry has a problem that nobody has solved well, we'd like to hear about it and explore building the answer together.",
+  collaborateCta: "Propose a collaboration",
 } as const;
 
 export const FAQ = {
-  heading: "Fair questions",
+  heading: "Common questions",
   items: [
-    {
-      id: "consultancy",
-      question: "How is this different from hiring a consultancy?",
-      answer:
-        "Many consultancies advise and then leave. Our engineers stay and build, working next to your team until the result is part of your everyday work.",
-    },
     {
       id: "technical-team",
       question: "Do we need a technical team of our own?",
       answer:
-        "No. We work with whoever knows the work best: operations leads, managers and front-line staff. We take care of the technical side.",
+        "No. We work with whoever knows the problem best and take care of the technical side. If you do have engineers, we're happy to work alongside them.",
     },
     {
       id: "company-size",
       question: "Is this only for large companies?",
-      answer:
-        "Not at all. What matters is a real problem worth solving, not the size of the organisation behind it.",
+      answer: "Not at all. What matters is a real problem worth solving, not the size of the organisation behind it.",
     },
     {
       id: "timeline",
-      question: "How long does it take?",
+      question: "How long does a project take?",
       answer:
         "It depends on the problem. We agree on clear goals at the start and review progress with you every week, so you always know where things stand.",
     },
     {
-      id: "handover",
-      question: "What happens when you leave?",
+      id: "ownership",
+      question: "Who owns what you build for us?",
       answer:
-        "You keep everything we build. We train your people, explain how it all works in plain terms, and make sure nothing depends on us.",
+        "You do. You keep everything we build for you, and we explain how it works so you don't have to depend on us.",
     },
   ] satisfies FaqItem[],
 } as const;
 
+export const ABOUT_PAGE = {
+  heading: "We think first. Then we engineer.",
+  lead: "LogiQore AI is a new AI engineering and product company from Chennai. We build custom AI software for businesses, and we are developing products of our own.",
+  meaningHeading: "What LogiQore means",
+  meaning: [
+    "Logic, taken to the core. The name stands for deep analysis: looking past the surface of a problem until its real shape is clear.",
+    "Our Q says the same thing. The circle is the problem, seen from every side. The gold line is the idea that cuts through it.",
+  ],
+  whyHeading: "Why we build AI software",
+  why: [
+    "Businesses still run on paper, inboxes and spreadsheets that people quietly hold together. AI can now take on much of that work, but only when it's engineered with care.",
+    "Plenty of AI looks impressive in a demo and falls apart in daily use. The hard part is rarely the model. It's understanding the problem, connecting to the systems a business already runs, and making the result dependable enough to trust. That is the work we started LogiQore to do.",
+  ],
+  principlesHeading: "How we engineer",
+  principles: [
+    { title: "Problem first", body: "We start with what needs to change, then choose the technology. Sometimes the answer isn't AI." },
+    { title: "A person stays in charge", body: "When the software isn't sure, it asks. It doesn't guess." },
+    { title: "Plain language", body: "If we can't explain it simply, we haven't understood it yet." },
+    { title: "Yours to keep", body: "What we build for you belongs to you, and you'll know how it works." },
+  ] satisfies TitledText[],
+  visionHeading: "Technology should make people better at thinking, not excuse them from it.",
+  vision: "That is the future we want to help build: software that carries the routine, shows its reasoning and leaves people with better decisions to make. We're at the start, and we'd rather say so than borrow someone else's logos. When we have client work we're allowed to share, we'll publish it.",
+} as const;
+
 export const CONTACT = {
-  heading: "Tell us what's slowing your team down.",
-  lead: "We'll tell you honestly whether we can help, and exactly how.",
-  directPrefix: "Or write to ",
-  email: SITE_META.email,
+  heading: "Tell us what you're trying to solve.",
+  lead: "Whether you're building a new product, exploring AI or looking for an engineering partner, a few lines are enough to start.",
   form: {
-    nameLabel: "Your name",
-    namePlaceholder: "Jane Smith",
-    companyLabel: "Company (optional)",
-    companyPlaceholder: "Company name",
-    emailLabel: "Work email",
-    emailPlaceholder: "jane@company.com",
-    messageLabel: "Your message (optional)",
-    messagePlaceholder: "A sentence or two is plenty.",
+    nameLabel: "Name",
+    emailLabel: "Business email",
+    detailsLabel: "Add more details (optional)",
+    companyLabel: "Company",
+    websiteLabel: "Website",
+    interestLabel: "Area of interest",
+    interests: [...SERVICES.map((s) => s.name), "Product collaboration", "Something else"],
+    budgetLabel: "Budget",
+    budgetPlaceholder: "Choose a range",
+    budgets: ["Under $2,500", "$2,500 – $5,000", "$5,000 – $10,000", "$10,000 – $25,000", "$25,000+", "Not decided yet"],
+    messageLabel: "Project details",
+    messagePlaceholder: "What's the problem, who does it affect, and what would a good result look like?",
     submitLabel: "Start the conversation",
+    submittingLabel: "Sending…",
     privacyNote: "We'll only use your details to reply to you. ",
     privacyLinkLabel: "Read our privacy policy",
-    submittingLabel: "Sending…",
     errors: {
-      nameRequired: "Please enter your name.",
-      emailRequired: "Please enter your work email address.",
-      emailInvalid: "That email address doesn't look right. Please check it.",
+      nameRequired: "Enter your name.",
+      emailRequired: "Enter your business email address.",
+      emailInvalid: "Check the email address. It should look like name@company.com.",
+      websiteInvalid: "Check the web address. It should look like company.com.",
+      interestRequired: "Choose the closest area. \"Something else\" is fine.",
+      messageRequired: "Tell us a little about your project.",
       generic: SITE_META.email
-        ? `We could not send your note just now. Please try again, or write to ${SITE_META.email}.`
-        : "We could not send your note just now. Please try again in a moment.",
+        ? `Your message wasn't sent. Please try again, or write to ${SITE_META.email}.`
+        : "Your message wasn't sent. Please try again in a moment.",
     },
-    successTitle: "Thank you.",
+    successTitle: "Message sent.",
     successBody: SITE_META.responseTime
-      ? `We've got your note. Someone from our team will be in touch within ${SITE_META.responseTime}.`
-      : "We've got your note. Someone from our team will be in touch.",
+      ? `Thank you. Someone from our team will reply within ${SITE_META.responseTime}.`
+      : "Thank you. Someone from our team will be in touch.",
   },
+  next: {
+    heading: "What happens next",
+    steps: [
+      "We read your message.",
+      SITE_META.responseTime ? `We reply within ${SITE_META.responseTime}.` : "We reply by email.",
+      "We talk, and tell you honestly if we can help.",
+    ],
+  },
+  emailLabel: "Email",
+  locationLabel: "Based in",
+  linkedinLabel: "LinkedIn",
 } as const;
 
 export const PRIVACY_HREF = "/privacy/";
 
 export const FOOTER = {
-  tagline: "Engineers who work where the work happens.",
+  tagline: "Think deeper. Build smarter.",
+  secondTagline: "Intelligence engineered. Innovation delivered.",
   exploreHeading: "Explore",
-  exploreLinks: [...NAV_LINKS, NAV_CTA],
+  exploreLinks: NAV_LINKS,
+  servicesHeading: "Solutions",
+  servicesLinks: SERVICES.map((s) => ({ label: s.name, href: `/solutions/#${s.id}` })),
   contactHeading: "Contact",
   contactItems: [SITE_META.email, SITE_META.city].filter(Boolean),
   copyright: `© 2026 ${SITE_META.legalName}. All rights reserved.`,
@@ -265,9 +387,8 @@ export interface PolicySection {
 export const PRIVACY = {
   title: `Privacy policy | ${SITE_META.name}`,
   heading: "Privacy policy",
-  lastUpdated: "22 December 2026",
+  lastUpdated: "25 December 2026",
   intro: `This policy explains what ${SITE_META.name} collects when you use this website, why, who helps us handle it, and how you can ask us to change or delete it. We've kept it short and in plain language.`,
-  backLabel: "Back to the site",
   sections: [
     {
       id: "who-we-are",
@@ -283,9 +404,10 @@ export const PRIVACY = {
         "We only collect information when you send us a message through the contact form. That is:",
         [
           "your name",
-          "your company name, if you give it",
           "your work email address",
-          "your message, if you write one",
+          "your company name and website, if you give them",
+          "what you're interested in, and your budget range if you choose one",
+          "what you tell us about your project",
         ],
         "When you send the form, we also record the address of the page you sent it from, your browser's technical description (its \"user agent\", which names the browser and device type), and the date and time. This helps us spot spam and fix problems with the form.",
         "We don't use cookies, analytics, advertising trackers or social media pixels on this website.",

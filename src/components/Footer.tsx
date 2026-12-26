@@ -1,28 +1,39 @@
-import { FOOTER } from "@/src/lib/content";
+import { CONTACT, FOOTER, SITE_META } from "@/src/lib/content";
 import { BrandLogo } from "@/src/components/BrandLogo";
 
-const LINK = "text-link text-on-dark-soft [@media(hover:hover)_and_(pointer:fine)]:hover:text-paper";
+const LINK = "nav-link";
 
-interface FooterProps {
-  /** Prefix for in-page links, e.g. "/" so "#why" reaches the home page from another page. */
-  linkBase?: string;
-}
-
-export function Footer({ linkBase = "" }: FooterProps) {
+export function Footer() {
   return (
-    <footer className="on-ink border-t border-rule-dark bg-ink text-paper">
-      <div className="container-atlas grid grid-cols-1 gap-10 py-14 md:grid-cols-12 md:gap-12 md:py-16">
-        <div className="md:col-span-6">
-          <BrandLogo variant="dark" size="menu" />
-          <p className="type-h3 mt-5 max-w-[20ch] text-on-dark-soft">{FOOTER.tagline}</p>
+    <footer className="on-black">
+      <div className="container-page grid grid-cols-1 gap-12 py-16 md:grid-cols-12 md:py-24">
+        <div className="md:col-span-12 lg:col-span-4">
+          <a href="/" aria-label={`${SITE_META.name}, home`} className="inline-block">
+            <BrandLogo className="h-[34px]" />
+          </a>
+          <p className="type-h3 mt-7">{FOOTER.tagline}</p>
+          <p className="mt-2 text-muted">{FOOTER.secondTagline}</p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3">
-          <p className="type-label text-on-dark-muted">{FOOTER.exploreHeading}</p>
+        <nav aria-label="Footer" className="md:col-span-3 lg:col-span-2">
+          <p className="type-small text-gold">{FOOTER.exploreHeading}</p>
           <ul className="mt-2">
             {FOOTER.exploreLinks.map((link) => (
               <li key={link.href}>
-                <a href={linkBase + link.href} className={LINK}>
+                <a href={link.href} className={LINK}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="What we do" className="md:col-span-4 lg:col-span-3">
+          <p className="type-small text-gold">{FOOTER.servicesHeading}</p>
+          <ul className="mt-2">
+            {FOOTER.servicesLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={LINK}>
                   {link.label}
                 </a>
               </li>
@@ -31,13 +42,13 @@ export function Footer({ linkBase = "" }: FooterProps) {
         </nav>
 
         {FOOTER.contactItems.length > 0 && (
-          <div className="md:col-span-3">
-            <p className="type-label text-on-dark-muted">{FOOTER.contactHeading}</p>
-            <ul className="mt-2 text-on-dark-soft">
+          <div className="md:col-span-5 lg:col-span-3">
+            <p className="type-small text-gold">{FOOTER.contactHeading}</p>
+            <ul className="mt-2">
               {FOOTER.contactItems.map((item) => (
-                <li key={item} className="break-words py-2.5">
+                <li key={item} className="flex min-h-[44px] items-center break-words">
                   {item.includes("@") ? (
-                    <a href={`mailto:${item}`} className="text-link">
+                    <a href={`mailto:${item}`} className="nav-link">
                       {item}
                     </a>
                   ) : (
@@ -45,13 +56,20 @@ export function Footer({ linkBase = "" }: FooterProps) {
                   )}
                 </li>
               ))}
+              {SITE_META.linkedin && (
+                <li>
+                  <a href={SITE_META.linkedin} className={LINK}>
+                    {CONTACT.linkedinLabel}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         )}
       </div>
 
-      <div className="border-t border-rule-dark pb-[env(safe-area-inset-bottom)]">
-        <div className="container-atlas type-small flex flex-col items-start justify-between gap-1 py-4 text-on-dark-muted md:flex-row md:items-center">
+      <div className="border-t border-rule pb-[env(safe-area-inset-bottom)]">
+        <div className="container-page type-small flex flex-col items-start justify-between gap-1 py-4 text-muted md:flex-row md:items-center">
           <span>{FOOTER.copyright}</span>
           <div className="flex flex-wrap gap-x-6">
             <a href={FOOTER.privacyLink.href} className={LINK}>

@@ -1,13 +1,10 @@
-import { useEffect, useRef, type MouseEvent } from "react";
-import { NAV_CTA, NAV_LINKS } from "@/src/lib/content";
+import { useEffect, useRef } from "react";
+import { NAV_LINKS, SITE_META } from "@/src/lib/content";
 import { BrandLogo } from "@/src/components/BrandLogo";
-import { Button } from "@/src/components/ui/Button";
-import { goToSection } from "@/src/lib/goToSection";
 
 interface MobileMenuProps {
   open: boolean;
-  /** restoreFocus=false when the menu closes because a link was followed. */
-  onClose: (restoreFocus?: boolean) => void;
+  onClose: () => void;
 }
 
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
@@ -55,13 +52,6 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   if (!open) return null;
 
-  const follow = (href: string) => (e: MouseEvent) => {
-    e.preventDefault();
-    onClose(false);
-    // Wait for the scroll lock to lift before moving the page.
-    window.requestAnimationFrame(() => goToSection(href));
-  };
-
   return (
     <div
       id="mobile-nav-panel"
@@ -69,7 +59,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="on-ink fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-y-auto bg-ink text-paper"
+      className="fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-y-auto bg-white"
       style={{
         paddingLeft: "max(var(--gutter), env(safe-area-inset-left))",
         paddingRight: "max(var(--gutter), env(safe-area-inset-right))",
@@ -79,19 +69,18 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
     >
       <div className="flex h-[64px] shrink-0 items-center justify-between">
         <a
-          href="#top"
-          aria-label="LogiQore AI, back to top"
-          onClick={follow("#top")}
+          href="/"
+          aria-label={`${SITE_META.name}, home`}
           className="inline-flex min-h-[44px] shrink-0 items-center"
         >
-          <BrandLogo variant="dark" size="nav" />
+          <BrandLogo />
         </a>
         <button
           ref={closeBtnRef}
           type="button"
-          onClick={() => onClose()}
+          onClick={onClose}
           aria-label="Close menu"
-          className="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-rule-dark text-paper"
+          className="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-black"
         >
           <svg
             width="16"
@@ -110,13 +99,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       </div>
 
       <nav aria-label="Menu" className="mt-6">
-        <ul className="divide-y divide-rule-dark border-y border-rule-dark">
+        <ul className="divide-y divide-rule border-y border-rule">
           {NAV_LINKS.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                onClick={follow(item.href)}
-                className="type-h2 flex min-h-[56px] items-center py-4 text-paper"
+                aria-current={window.location.pathname === item.href ? "page" : undefined}
+                className="type-h2 flex min-h-[56px] items-center py-4 aria-[current]:underline aria-[current]:decoration-gold aria-[current]:decoration-2 aria-[current]:underline-offset-8"
               >
                 {item.label}
               </a>
@@ -124,12 +113,6 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           ))}
         </ul>
       </nav>
-
-      <div className="mt-8">
-        <Button href={NAV_CTA.href} variant="paper" onClick={follow(NAV_CTA.href)} className="w-full">
-          {NAV_CTA.label}
-        </Button>
-      </div>
     </div>
   );
 }

@@ -1,11 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Nav } from "@/src/components/Nav";
-import { Hero } from "@/src/components/Hero";
-import { Why } from "@/src/components/Why";
-import { Comparison } from "@/src/components/Comparison";
-import { HowItWorks } from "@/src/components/HowItWorks";
-import { Faq } from "@/src/components/Faq";
-import { Contact } from "@/src/components/Contact";
 import { Footer } from "@/src/components/Footer";
 import { goToSection } from "@/src/lib/goToSection";
 
@@ -27,27 +21,33 @@ function useInPageLinks() {
   }, []);
 }
 
-export default function App() {
+/** The page is rendered after load, so a link like /solutions/#llm-rag is followed here. */
+function useInitialHash() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    jump();
+    // The web font can change line breaks further up the page.
+    document.fonts.ready.then(jump);
+  }, []);
+}
+
+export function Page({ children }: { children: ReactNode }) {
   useInPageLinks();
+  useInitialHash();
 
   return (
     <>
       <div id="top" />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-gold focus:text-black focus:px-5 focus:py-3"
       >
         Skip to main content
       </a>
       <Nav />
-      <main id="main-content">
-        <Hero />
-        <Why />
-        <Comparison />
-        <HowItWorks />
-        <Faq />
-        <Contact />
-      </main>
+      <main id="main-content">{children}</main>
       <Footer />
     </>
   );
